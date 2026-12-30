@@ -12,9 +12,9 @@ jobs:
     steps:
     - uses: actions/checkout@v7
     - name: Build the Docker image
-      run: docker build . --file Dockerfile --tag self-hosted-runnner:latest
+      run: docker build . --file Dockerfile --tag self-hosted-runner:latest
     - run: docker images
     - run: docker login --username"=${{ secrets.LOGIN }}" -p="${{ secrets.PASSWORD }}"
-    - run: docker tag self-hosted-runnner:latest lgmorand/self-hosted-runnner:latest
-    - run: docker push lgmorand/self-hosted-runnner:latest
+    - run: docker tag self-hosted-runner:latest lgmorand/self-hosted-runner:latest
+    - run: docker push lgmorand/self-hosted-runner:latest
     
